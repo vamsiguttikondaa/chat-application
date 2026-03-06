@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/chat_application
+    username: postgres
+    password: vamsi2001
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
