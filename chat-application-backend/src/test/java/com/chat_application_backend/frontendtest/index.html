@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSocket Test</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2/lib/stomp.min.js"></script>
+</head>
+
+<body>
+
+<button onclick="connect()">Connect</button>
+<button onclick="subscribeRoom()">Subscribe Room</button>
+<button onclick="sendMessage()">Send Message</button>
+
+<script>
+
+    var stompClient = null;
+
+    function connect() {
+
+        var socket = new SockJS("http://localhost:8080/ws");
+        stompClient = Stomp.over(socket);
+
+        stompClient.connect({}, function(frame) {
+            console.log("Connected: " + frame);
+        });
+    }
+
+    function subscribeRoom() {
+
+        stompClient.subscribe("/topic/room/1", function(message) {
+            console.log("Received:", JSON.parse(message.body));
+        });
+
+    }
+
+    function sendMessage() {
+
+        stompClient.send("/app/chat.sendMessage", {}, JSON.stringify({
+            roomId: 1,
+            sender: "vamis",
+            content: "Hello WebSocket"
+        }));
+
+    }
+
+</script>
+
+</body>
+</html>
